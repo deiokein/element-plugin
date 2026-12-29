@@ -1,0 +1,31 @@
+# true = menu baru muncul setelah player register/login lewat AuthMe
+require-authme: true
+# biaya ganti elemen
+change-cost: 5000000
+
+# Bisa ditambah/diubah. slot: 0-26, icon & nama Material Bukkit.
+elements:
+  api:
+    name: "&c&lElemen Api"
+    icon: BLAZE_POWDER
+    slot: 10
+    lore: ["&7Kekuatan api yang membara"]
+    weapon-name: "&c&lPedang Api"
+  air:
+    name: "&9&lElemen Air"
+    icon: HEART_OF_THE_SEA
+    slot: 12
+    lore: ["&7Tenang namun mematikan"]
+    weapon-name: "&9&lPedang Air"
+  tanah:
+    name: "&6&lElemen Tanah"
+    icon: GRASS_BLOCK
+    slot: 14
+    lore: ["&7Kokoh tak tergoyahkan"]
+    weapon-name: "&6&lPedang Tanah"
+  angin:
+    name: "&f&lElemen Angin"
+    icon: FEATHER
+    slot: 16
+    lore: ["&7Cepat dan bebas"]
+    weapon-name: "&f&lPedang Angin"
