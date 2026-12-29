@@ -12,10 +12,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
-      - run: mvn -B package
+      - name: Cari pom.xml lalu build
+        run: |
+          if [ -f ElementPlugin.zip ]; then unzip -o ElementPlugin.zip -d hasil-ekstrak; fi
+          POM=$(find . -name pom.xml | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "pom.xml tidak ada di repo. Isi repo:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          DIR=$(dirname "$POM")
+          mvn -B package -f "$POM"
+          mkdir -p jar && cp "$DIR"/target/ElementPlugin-*.jar jar/
       - uses: actions/upload-artifact@v7
         with:
           name: ElementPlugin
-          path: target/ElementPlugin-*.jar
+          path: jar/*.jar
           if-no-files-found: error
